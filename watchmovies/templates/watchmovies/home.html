@@ -1,0 +1,43 @@
+
+{% extends 'watchmovies/main.html' %}
+
+
+{% block content %}
+<div class="main-container">
+    <h1>hello</h1>
+    <div class="card">
+        <h3>Movie:</h3>
+        <form action="" method="POST" class="movie-form" enctype="multipart/form-data">
+            {% csrf_token %}
+            <h1>Send A Movie</h1>
+    <label>Title:</label>
+    {{ MovieForm.title }}
+
+    <label>Category:</label>
+    {{ MovieForm.category }}
+
+    <label>Thumbnail:</label>
+    {{ MovieForm.thumbnail }}
+
+    <label>Description:</label>
+    {{ MovieForm.description }}
+
+    <label>Release Date:</label>
+    {{ MovieForm.release_date }}
+    {% if success %}
+    <h3>Form has been saved</h3>
+    {% else %}
+    <h3>It didnt work</h3>
+    {% endif %}
+
+
+            <input type="submit" value="send">
+        </form>
+        <div class="card-inside">
+            
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

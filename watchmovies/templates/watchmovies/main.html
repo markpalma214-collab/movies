@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MarkCEO Netflix</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+    <link rel="stylesheet" href="{% static 'movies.css' %}">    
+</head>
+<body>
+
+    <nav>
+        <a href="/">LOGO</a>
+        <hr>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>

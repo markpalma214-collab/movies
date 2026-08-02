@@ -1,0 +1,24 @@
+a{
+    color: red;
+}
+.main-container{
+    border: 2px solid black;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.card{
+    border:2px solid blue;
+   display:flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+.movie-form{
+    border:2px solid red;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 400px;
+    text-align: center;
+}

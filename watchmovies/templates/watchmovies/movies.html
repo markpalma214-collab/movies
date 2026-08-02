@@ -1,0 +1,17 @@
+{% extends 'watchmovies/main.html' %}
+
+{% block content %}
+{% for movie in movies %}
+<div class="main-container">
+
+    <div class="card">
+        <div class="card-image">
+    <img src="{{ movie.thumbnail.url }}" alt="{{ movie.title }}">
+            <p> {{ movie.description }}  </p>
+            <p>Release:date {{ movie.release_date }}</p>
+        </div>
+    </div>
+
+</div>
+{% endfor %}
+{% endblock %}

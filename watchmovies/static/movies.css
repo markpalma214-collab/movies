@@ -1,0 +1,25 @@
+.movie-container{
+    border:2px solid black;
+    display: flex;
+    justify-content: center;
+    gap: 250px;
+}
+.inside-movie{
+    border:2px solid red;
+    display:flex;
+    flex-direction: column;
+    width: 220px;
+    height: 350px;
+    background-color: pink;
+    margin: 0;
+}
+
+.inside-movie h3:first-child{
+    height: 250px;   /* pink "Image" area — big */
+    margin: 0;
+}
+
+.image-movie{
+    background-color: rgb(57, 226, 57);
+    height: 100px;   /* green "text" area — small */
+}
