@@ -1,0 +1,10 @@
+{% extends 'watchmovies/main.html' %}
+
+{% block content %}
+
+<img src="{{ profile.profile_picture.url }}" width="250">
+
+<p>Country: {{ profile.country }}</p>
+<p>Bio: {{ profile.bio }}</p>
+
+{% endblock %}

@@ -1,5 +1,5 @@
 from django import forms
-from .models import Movie, Review, Category
+from .models import Movie, Review, Category, Profile
 
 class MovieForm(forms.ModelForm):
     class Meta:
@@ -16,10 +16,15 @@ class MovieForm(forms.ModelForm):
 class ReviewForm(forms.ModelForm):
     class Meta:
         model = Review
-        fields = "__all__"
+        fields = ["review", "rating"]
 
 class CategoryForm(forms.ModelForm):
     class Meta:
         model = Category
         fields = "__all__"
+
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = Profile
+        fields = [ "thumbnail", "bio", "favorite_genre", "country", "birthday"]
         

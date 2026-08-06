@@ -1,17 +1,44 @@
 {% extends 'watchmovies/main.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'movies.css' %}">
+{% endblock %}
 
 {% block content %}
-{% for movie in movies %}
 <div class="main-container">
+    {% for movie in page_object %}
 
     <div class="card">
         <div class="card-image">
-    <img src="{{ movie.thumbnail.url }}" alt="{{ movie.title }}">
+    <img src="{{ movie.thumbnail.url }}" alt="{{ movie.title }}" width="250px">
+            <strong>{{ movie.title }}</strong>
             <p> {{ movie.description }}  </p>
-            <p>Release:date {{ movie.release_date }}</p>
+            <p>Release date: {{ movie.release_date }}</p>
+            <div class="card-actions">
+        <a href="{% url 'deletemovies' movie.id %}">Delete Movie</a>
+            <a href="{% url 'updatemovies' movie.id %}">Update Movie</a>
+            <a href="{% url 'comment' movie.id %}"> Make a comment </a>
+            </div>
+      
+
+
         </div>
+
     </div>
+        {% endfor %}
+
+ {% if page_object.has_previous %}
+        <a href="?page={{ page_object.previous_page_number }}">Previous</a>
+    {% endif %}
+
+    <span>
+        Page {{ page_object.number }} of {{ page_object.paginator.num_pages }}
+    </span>
+
+    {% if page_object.has_next %}
+        <a href="?page={{ page_object.next_page_number }}">Next</a>
+    {% endif %}
+
 
 </div>
-{% endfor %}
 {% endblock %}

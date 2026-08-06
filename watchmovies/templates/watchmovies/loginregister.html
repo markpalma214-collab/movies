@@ -1,0 +1,45 @@
+{% extends 'watchmovies/main.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'login.css' %}">
+{% endblock %}
+{% block content %}
+{% if page == "login" %}
+<div class="login-page">
+    <div class="inside-container">
+                <img src="Sample_User_Icon.png">
+        <h3 class=title>Sign in Page</h3>
+ <form method="POST" class="form">
+        {% csrf_token %}
+        <label>Username:</label>
+        <input type="text" placeholder="username" name="username">
+        <br>
+        <br>
+        <label>Password:</label>
+        <input type="password" placeholder="password" name="password">
+        <br>
+        <input type="submit" value="login">
+
+    
+    </form>
+    
+    <h3>Don't have an account yet?</h3>
+    <a href="{% url 'register' %}">register</a>
+    </div>
+   
+</div>
+{% else %}
+
+<div>
+    <form method="POST">
+        {% csrf_token %}
+        {{ registerform.as_p }}
+
+        <input type="submit" value="register">
+
+    </form>
+  <h3>Already have an account?</h3>
+    <a href="{% url 'login' %}">Login</a>
+</div>
+{% endif %}
+{% endblock %}

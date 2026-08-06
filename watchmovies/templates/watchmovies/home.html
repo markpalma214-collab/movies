@@ -1,10 +1,18 @@
 
 {% extends 'watchmovies/main.html' %}
 
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'home.css' %}">
+{% endblock %}
+
+
 
 {% block content %}
+{% if request.user.is_authenticated %}
+<h1>Welcome, {{ request.user.username }}! </h1>
+{% endif %}
 <div class="main-container">
-    <h1>hello</h1>
     <div class="card">
         <h3>Movie:</h3>
         <form action="" method="POST" class="movie-form" enctype="multipart/form-data">

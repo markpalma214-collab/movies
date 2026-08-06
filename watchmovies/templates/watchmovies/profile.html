@@ -1,0 +1,14 @@
+
+{% extends 'watchmovies/main.html' %}
+
+{% block content %}
+<h3>Let's set you up {{ request.user}} !</h3>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+    <input type="submit" value="send">
+
+</form>
+
+{% endblock %}

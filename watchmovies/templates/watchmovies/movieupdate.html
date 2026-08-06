@@ -1,0 +1,15 @@
+{% extends 'watchmovies/main.html' %}
+
+{% block content %}
+<div>
+    <h2>Update Movie</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <input type="submit" value="Update">
+    </form>
+</div>
+{% endblock %}

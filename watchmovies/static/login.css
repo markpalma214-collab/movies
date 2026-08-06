@@ -1,0 +1,48 @@
+
+body{
+    background: linear-gradient(
+        to right,
+        rgb(103, 103, 255),
+        rgb(255, 38, 255)
+    );
+}
+.login-page{
+    display:flex;
+    justify-content: center;
+    margin-top: 30px;
+
+}
+.inside-container{
+    width:380px;
+    background:white;
+    border-radius:20px;
+    padding:40px;
+    box-shadow: 5px 5px 5px 4px rgb(206, 27, 182)
+
+}
+.title{
+    text-shadow: 0 0 10px rgb(219, 22, 170);
+    font-weight: bold;
+}
+
+.inside-container{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+}
+.form{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;;
+
+}
+.form input[type="text"],
+.form input[type="password"],
+.form input[type="submit"]
+{
+    width:100%;
+    padding:12px;
+    box-sizing:border-box;
+    font-size: 15px;
+
+}

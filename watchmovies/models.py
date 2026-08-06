@@ -42,3 +42,16 @@ class Review(models.Model):
 
     def __str__(self):
         return f"{self.user.username} - {self.movie.title}"
+
+class Profile(models.Model):
+    user = models.OneToOneField(User,  on_delete=models.CASCADE)
+    thumbnail = models.ImageField(upload_to="profiles/", default="default.jpg")
+    bio = models.TextField(blank=True)
+
+    favorite_genre = models.CharField(max_length=100, blank=True)
+
+    country = models.CharField(max_length=100, blank=True)
+
+    birthday = models.DateField(null=True, blank=True)
+
+    created = models.DateTimeField(auto_now_add=True)

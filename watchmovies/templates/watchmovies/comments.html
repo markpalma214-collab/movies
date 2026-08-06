@@ -1,0 +1,28 @@
+{% extends 'watchmovies/main.html' %}
+
+{% block content %}
+
+<div>
+    <h2>Make a comment for this movie</h2>
+    <img src ="{{ movie.thumbnail.url }}" width="200px">
+    <hr>
+    <br>
+    {% for review in reviews %}
+    <strong>{{ review.user.username }}:</strong>
+     <strong>{{ review.review }}</strong>
+     <br>
+     <strong> {{ review.rating }} ⭐ </strong>
+     <br>
+     <br>
+    {% endfor %}
+    <form method="POST">
+
+        {% csrf_token %}
+        {{ review.as_p }}
+        <input type="submit" value="send">
+
+    </form>
+    
+</div>
+
+{% endblock %}
